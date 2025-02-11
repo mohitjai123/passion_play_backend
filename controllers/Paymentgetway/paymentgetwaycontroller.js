@@ -80,7 +80,7 @@ var payment = async (req, res) => {
 
     // console.log(req.params.id)
     try {
-        const url = `https://rzp_test_gqVuKr7AV8P8GP:3kYZEU0RDJz4Pn2hBIHo0C1Z@api.razorpay.com/v1/payments/${req.params.id}`
+        const url = `https://rzp_test_gqVuKr7AV8P8GP:4zTrr6cQ7mM6CifrS2dKn4xu@api.razorpay.com/v1/payments/${req.params.id}`
         request(url, function (error, response, body) {
             if (error) {
                 return next(new ErrorResponse(error, 400))

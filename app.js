@@ -39,7 +39,7 @@ app.use(express.static('public'));
 // })
 
 app.use(function(req, res, next) {
-  res.header('Access-Control-Allow-Origin', 'http://localhost:7003');
+  res.header('Access-Control-Allow-Origin', 'http://localhost:3001');
   res.header('Access-Control-Allow-Methods', 'GET,HEAD, POST, OPTIONS, PUT, PATCH, DELETE');
   res.header("Access-Control-Allow-Headers", "Origin,Access-Control-Request-Method,Access-Control-Request-Headers, X-Requested-With, Content-Type, Accept","Authortization");
   res.header('Access-Control-Allow-Credentials', true);
@@ -47,8 +47,8 @@ app.use(function(req, res, next) {
 })
 
 const corsOpts = {
-  origin: 'http://localhost:7003',
-  "Access-Control-Allow-Credentials":"*",
+  origin: 'http://localhost:3001',
+  "Access-Control-Allow-Credentials":true,
 
   methods: [
     'GET',

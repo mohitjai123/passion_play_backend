@@ -131,7 +131,7 @@ var videoadvertiseLists= async (req, res) => {
         <VAST version="3.0">
 <Ad id="1234567800998876543">
 <InLine>
-<AdSystem> Kidsflixx Digital </AdSystem>
+<AdSystem> Passion Play Digital </AdSystem>
 <AdTitle> Inhouse ads </AdTitle>
 <Impression id="imp1">
 <![CDATA[ impression ]]>
@@ -204,7 +204,7 @@ var videoadvertiseList = async (req, res) => {
                     <VAST version="3.0">
                     <Ad id="1234567800998876543">
                     <InLine>
-                    <AdSystem> Kidsflixx Digital </AdSystem>
+                    <AdSystem> Passion Play Digital </AdSystem>
                     <AdTitle> Inhouse ads </AdTitle>
                     <Impression id="imp1">
                     <![CDATA[ impression ]]>

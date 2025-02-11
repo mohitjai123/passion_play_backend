@@ -65,8 +65,8 @@ router.post('/getBannerList', async (req, res, next) => {
                     }
                     else {
                         result.forEach(el=>{
-                            el.image_url=`http://admin.kidzjoy.org${el.image_path}`
-                            el.video_url=`http://admin.kidzjoy.org${el.video_path}`
+                            el.image_url=`https://cinemaadm.testersgroup.com${el.image_path}`
+                            el.video_url=`https://cinemaadm.testersgroup.com${el.video_path}`
                         })
                         res.send({
                             msg: 'list find success',
@@ -112,8 +112,8 @@ router.post('/getmusicbannerList', async (req, res, next) => {
                     }
                     else {
                         result.forEach(el=>{
-                            el.image_url=`http://admin.kidzjoy.org${el.image_path}`
-                            el.video_url=`http://admin.kidzjoy.org${el.video_path}`
+                            el.image_url=`https://cinemaadm.testersgroup.com${el.image_path}`
+                            el.video_url=`https://cinemaadm.testersgroup.com${el.video_path}`
                         })
                         res.send({
                             msg: 'list find success',

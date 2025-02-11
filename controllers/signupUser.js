@@ -537,7 +537,7 @@ var GetUserTypeList = async (req, res, next) => {
                         e.packageprice;
                         packageresult.forEach((el) => {
                           if (e.property_id === `${el.pack_type}`) {
-                            e.packageprice = parseFloat(el.sales_price) - e.discount
+                            e.packageprice = parseFloat(el.sales_price) -0
                             console.log(el)
                           }
                         })
