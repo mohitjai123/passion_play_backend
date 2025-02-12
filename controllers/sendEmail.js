@@ -80,9 +80,46 @@ var sendEmail = async (req, res) => {
                                 const mailOptions = {
                                     from: 'bhanudaksh140396@gmail.com',
                                     to: req.body.email,
-                                    subject: 'Thank you for creating an account on Passion Play, Kindly use following OTP for account verification',
-                                    text: otp
-                                };
+                                    subject: 'Signup Verification',
+                                    html: `<!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <!-- Required meta tags -->
+                <meta charset="utf-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1">
+                <title>Account Verification</title>
+            </head>
+            <body style="background: #f7f7f7;">
+                <table style="width: 600px; max-width: 100%; margin: 0 auto; background: #fff; padding: 20px;">
+                    <tbody>
+                        <tr>
+                            <td style="text-align: center; width: 100%;">
+                                <h4 style="text-align: left; font-size: 30px; margin: 10px 5%;">Dear User</h4>
+                                <p style="color: #000; text-align: left; font-size: 20px; margin: 20px 5%;">
+                                    Thank you for creating an account on Passion Play. Kindly use the following OTP for account verification:
+                                </p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center; width: 100%;">
+                                <p style="background: red; border-radius: 5px; text-align: center; font-size: 20px; color: #fff; font-weight: 700; margin-block-start: 0; margin-block-end: 0; padding: 10px; margin: 10px 5%;">${otp}</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p style="color: #000; text-align: left; font-size: 22px; margin: 20px 5%;">We're here to help if you need it. Visit the Help Centre for more info or contact us.&nbsp;<span><a href="#">Passion Play</a></span></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <p style="color: #000; text-align: left; font-weight: 700; font-size: 18px; margin: 0px 5% 20px 5%; border-bottom: 2px solid #000; padding-bottom: 15px;">Passion Play team.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </body>
+            </html>`
+                                    };
                                 
                                 // Send the email
                                 transporter.sendMail(mailOptions, function(error, info){
