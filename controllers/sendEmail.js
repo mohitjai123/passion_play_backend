@@ -82,43 +82,43 @@ var sendEmail = async (req, res) => {
                                     to: req.body.email,
                                     subject: 'Signup Verification',
                                     html: `<!DOCTYPE html>
-            <html lang="en">
-            <head>
-                <!-- Required meta tags -->
-                <meta charset="utf-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1">
-                <title>Account Verification</title>
-            </head>
-            <body style="background: #f7f7f7;">
-                <table style="width: 600px; max-width: 100%; margin: 0 auto; background: #fff; padding: 20px;">
-                    <tbody>
-                        <tr>
-                            <td style="text-align: center; width: 100%;">
-                                <h4 style="text-align: left; font-size: 30px; margin: 10px 5%;">Dear User</h4>
-                                <p style="color: #000; text-align: left; font-size: 20px; margin: 20px 5%;">
-                                    Thank you for creating an account on Passion Play. Kindly use the following OTP for account verification:
-                                </p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td style="text-align: center; width: 100%;">
-                                <p style="background: red; border-radius: 5px; text-align: center; font-size: 20px; color: #fff; font-weight: 700; margin-block-start: 0; margin-block-end: 0; padding: 10px; margin: 10px 5%;">${otp}</p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <p style="color: #000; text-align: left; font-size: 22px; margin: 20px 5%;">We're here to help if you need it. Visit the Help Centre for more info or contact us.&nbsp;<span><a href="#">Passion Play</a></span></p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <p style="color: #000; text-align: left; font-weight: 700; font-size: 18px; margin: 0px 5% 20px 5%; border-bottom: 2px solid #000; padding-bottom: 15px;">Passion Play team.</p>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </body>
-            </html>`
+                                            <html lang="en">
+                                            <head>
+                                                <!-- Required meta tags -->
+                                                <meta charset="utf-8">
+                                                <meta name="viewport" content="width=device-width, initial-scale=1">
+                                                <title>Account Verification</title>
+                                            </head>
+                                            <body style="background: #f7f7f7;">
+                                                <table style="width: 600px; max-width: 100%; margin: 0 auto; background: #fff; padding: 20px;">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td style="text-align: center; width: 100%;">
+                                                                <h4 style="text-align: left; font-size: 30px; margin: 10px 5%;">Dear User</h4>
+                                                                <p style="color: #000; text-align: left; font-size: 20px; margin: 20px 5%;">
+                                                                    Thank you for creating an account on Passion Play. Kindly use the following OTP for account verification:
+                                                                </p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="text-align: center; width: 100%;">
+                                                                <p style="background: red; border-radius: 5px; text-align: center; font-size: 20px; color: #fff; font-weight: 700; margin-block-start: 0; margin-block-end: 0; padding: 10px; margin: 10px 5%;">${otp}</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <p style="color: #000; text-align: left; font-size: 22px; margin: 20px 5%;">We're here to help if you need it. Visit the Help Centre for more info or contact us.&nbsp;<span><a href="#">Passion Play</a></span></p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <p style="color: #000; text-align: left; font-weight: 700; font-size: 18px; margin: 0px 5% 20px 5%; border-bottom: 2px solid #000; padding-bottom: 15px;">Passion Play team.</p>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </body>
+                                            </html>`
                                     };
                                 
                                 // Send the email
@@ -1043,52 +1043,131 @@ var sendForgetPasswordsendemail = async (req, res) => {
         const otp = randomize('0000')
         const mobileno = req.body.mobileno;
         if (mobileno && req.body.email && otp) {
-            let transporter = nodemailer.createTransport(smtpTransport({
-                    service:"gmail",
-                // host: "giowm1055.siteground.biz",
-                  host:"smtp.gmail.com",
+
+            const transporter = nodemailer.createTransport({
+                host: 'smtp.gmail.com',
                 port: 587,
-                debug: true,
                 secure: false, // true for 465, false for other ports
                 auth: {
-                    // user:'rajukumar1995singh@gmail.com',
-                    user: 'bhanudaksh140396@gmail.com', // generated ethereal user
-                    pass: 'tjzxophalqmeqdqc', // generated ethereal password
-                    //    pass:""
+                user: 'bhanudaksh140396@gmail.com', // replace with your Mailtrap username
+                pass: 'tjzxophalqmeqdqc', // replace with your Mailtrap password
                 }
-                ,
-                tls: {
-                    // do not fail on invalid certs
-                    rejectUnauthorized: true
+            });
+            
+            // Configure the mailOptions object
+            const mailOptions = {
+                from: 'bhanudaksh140396@gmail.com',
+                to: req.body.email,
+                subject: 'Signup Verification',
+                html: `<!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <!-- Required meta tags -->
+                            <meta charset="utf-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1">
+                            <title>Account Verification</title>
+                        </head>
+                        <body style="background: #f7f7f7;">
+                            <table style="width: 600px; max-width: 100%; margin: 0 auto; background: #fff; padding: 20px;">
+                                <tbody>
+                                    <tr>
+                                        <td style="text-align: center; width: 100%;">
+                                            <h4 style="text-align: left; font-size: 30px; margin: 10px 5%;">Dear User</h4>
+                                            <p style="color: #000; text-align: left; font-size: 20px; margin: 20px 5%;">
+                                                Let's reset your password, your OTP is
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: center; width: 100%;">
+                                            <p style="background: red; border-radius: 5px; text-align: center; font-size: 20px; color: #fff; font-weight: 700; margin-block-start: 0; margin-block-end: 0; padding: 10px; margin: 10px 5%;">${otp}</p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p style="color: #000; text-align: left; font-size: 22px; margin: 20px 5%;">We're here to help if you need it. Visit the Help Centre for more info or contact us.&nbsp;<span><a href="#">Passion Play</a></span></p>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <p style="color: #000; text-align: left; font-weight: 700; font-size: 18px; margin: 0px 5% 20px 5%; border-bottom: 2px solid #000; padding-bottom: 15px;">Passion Play team.</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </body>
+                        </html>`
+                };
+            
+            // Send the email
+            transporter.sendMail(mailOptions, function(error, info){
+                if (error) {
+                    res.status(400).send({
+                        success: false,
+                        email_msg: "otp send failed!",
+                        email_error: error,
+                    })
+                   
                 }
-            }));
-            const handlebarOptions = {
-                viewEngine: {
-                    extName: ".handlebars",
-                    partialsDir: path.resolve('././views'),
-                    defaultLayout: false,
-                },
-                viewPath: path.resolve('././views'),
-                extName: ".handlebars"
-
-            }
-            transporter.use('compile', hbs(handlebarOptions))
-            // transporter.use('compile',hbs({
-            //     viewEngine:'express-handlebars',
-            //     viewPath:'views/'
+                else {
+                    EmailOtp.create({
+                        email: req.body.email,
+                        otp: otp
+                    });
+                    res.status(200).send({
+                        success: true,
+                        email_msg: 'sent msg',
+                        data: info.response
+                    })
+                   
+                }
+            });
+            // let transporter = nodemailer.createTransport(smtpTransport({
+            //     service:"gmail",
+            //     // host: "giowm1055.siteground.biz",
+            //     host:"smtp.gmail.com",
+            //     port: 587,
+            //     debug: true,
+            //     secure: false, // true for 465, false for other ports
+            //     auth: {
+            //         // user:'rajukumar1995singh@gmail.com',
+            //         user: 'bhanudaksh140396@gmail.com', // generated ethereal user
+            //         pass: 'tjzxophalqmeqdqc', // generated ethereal password
+            //         //    pass:""
+            //     }
+            //     ,
+            //     tls: {
+            //         // do not fail on invalid certs
+            //         rejectUnauthorized: true
+            //     }
             // }));
-            const message = {
-                from: 'noreply@kidzjoy.org', // sender address
-                to: req.body.email, // list of receivers
-                subject: "Signup Verification", // Subject line
-                // text: "Hello world?", // plain text body
-                // text: otp, // html body,
-                template: 'mail',
-                context: {
-                    otp: otp,
-                    text: "Let's reset your password, your OTP is"
-                }
-            };
+            // const handlebarOptions = {
+            //     viewEngine: {
+            //         extName: ".handlebars",
+            //         partialsDir: path.resolve('././views'),
+            //         defaultLayout: false,
+            //     },
+            //     viewPath: path.resolve('././views'),
+            //     extName: ".handlebars"
+
+            // }
+            // transporter.use('compile', hbs(handlebarOptions))
+            // // transporter.use('compile',hbs({
+            // //     viewEngine:'express-handlebars',
+            // //     viewPath:'views/'
+            // // }));
+            // const message = {
+            //     from: 'noreply@kidzjoy.org', // sender address
+            //     to: req.body.email, // list of receivers
+            //     subject: "Signup Verification", // Subject line
+            //     // text: "Hello world?", // plain text body
+            //     // text: otp, // html body,
+            //     template: 'mail',
+            //     context: {
+            //         otp: otp,
+            //         text: "Let's reset your password, your OTP is"
+            //     }
+            // };
 
             // transporter.verify(function (error, success) {
             //     if (error) {
@@ -1098,65 +1177,65 @@ var sendForgetPasswordsendemail = async (req, res) => {
             //     }
             //   });
 
-            transporter.sendMail(message, function (error, info) {
-                if (error) {
-                    let data = EmailOtp.create({
-                        email: req.body.email,
-                        otp: otp
-                    })
-                        .then(result => {
-                            axios.get(`https://www.smsgatewayhub.com/api/mt/SendSMS?APIKey=pZ1CggXbQ0unqpvTeC1dtA&senderid=KIDJOY&channel=2&DCS=0&flashsms=0&number=${mobileno}&text=Dear User, ${otp} is your OTP to verify your account on KIDZJOY OTT Platform. Please do not share the OTP with anyone. www.kidzjoy.org&route=DLT ROUTE&EntityId=1201162322694216177&dlttemplateid=1207163317765938881`)
-                                .then(response => {
-                                    if (response.data.ErrorMessage === 'Success') {
-                                        res.send({
-                                            email_msg: "otp send failed!",
-                                            mobile_otp: 'otp send success',
-                                            email_error: error,
-                                        })
-                                    }
-                                    else {
-                                        res.send({
-                                            email_msg: "otp send failed!",
-                                            mobile_otp: 'otp send failed!',
-                                            email_error: error,
-                                            mbile_error: response.data
-                                        })
-                                    }
+            // transporter.sendMail(message, function (error, info) {
+            //     if (error) {
+            //         let data = EmailOtp.create({
+            //             email: req.body.email,
+            //             otp: otp
+            //         })
+            //             .then(result => {
+            //                 axios.get(`https://www.smsgatewayhub.com/api/mt/SendSMS?APIKey=pZ1CggXbQ0unqpvTeC1dtA&senderid=KIDJOY&channel=2&DCS=0&flashsms=0&number=${mobileno}&text=Dear User, ${otp} is your OTP to verify your account on KIDZJOY OTT Platform. Please do not share the OTP with anyone. www.kidzjoy.org&route=DLT ROUTE&EntityId=1201162322694216177&dlttemplateid=1207163317765938881`)
+            //                     .then(response => {
+            //                         if (response.data.ErrorMessage === 'Success') {
+            //                             res.send({
+            //                                 email_msg: "otp send failed!",
+            //                                 mobile_otp: 'otp send success',
+            //                                 email_error: error,
+            //                             })
+            //                         }
+            //                         else {
+            //                             res.send({
+            //                                 email_msg: "otp send failed!",
+            //                                 mobile_otp: 'otp send failed!',
+            //                                 email_error: error,
+            //                                 mbile_error: response.data
+            //                             })
+            //                         }
 
-                                })
-                            // console.log(result)                       
-                        })
+            //                     })
+            //                 // console.log(result)                       
+            //             })
 
-                }
-                else {
+            //     }
+            //     else {
 
-                    let data = EmailOtp.create({
-                        email: req.body.email,
-                        otp: otp
-                    })
-                        .then(result => {
-                            axios.get(`https://www.smsgatewayhub.com/api/mt/SendSMS?APIKey=pZ1CggXbQ0unqpvTeC1dtA&senderid=KIDJOY&channel=2&DCS=0&flashsms=0&number=${mobileno}&text=Dear User, ${otp} is your OTP to verify your account on KIDZJOY OTT Platform. Please do not share the OTP with anyone. www.kidzjoy.org&route=DLT ROUTE&EntityId=1201162322694216177&dlttemplateid=1207163317765938881`)
-                                .then(response => {
-                                    // console.log(response.data)
-                                    if (response.data.ErrorMessage === 'Success') {
-                                        res.send({
-                                            email_msg: 'sent msg',
-                                            mobile_otp: 'otp send success',
-                                            data: info.response
-                                        })
-                                    }
-                                    else {
-                                        res.send({
-                                            email_msg: 'sent msg',
-                                            mobile_otp: 'otp send failed!',
-                                            data: info.response
-                                        })
-                                    }
-                                })
-                            // console.log(result)                       
-                        })
-                }
-            })
+            //         let data = EmailOtp.create({
+            //             email: req.body.email,
+            //             otp: otp
+            //         })
+            //             .then(result => {
+            //                 axios.get(`https://www.smsgatewayhub.com/api/mt/SendSMS?APIKey=pZ1CggXbQ0unqpvTeC1dtA&senderid=KIDJOY&channel=2&DCS=0&flashsms=0&number=${mobileno}&text=Dear User, ${otp} is your OTP to verify your account on KIDZJOY OTT Platform. Please do not share the OTP with anyone. www.kidzjoy.org&route=DLT ROUTE&EntityId=1201162322694216177&dlttemplateid=1207163317765938881`)
+            //                     .then(response => {
+            //                         // console.log(response.data)
+            //                         if (response.data.ErrorMessage === 'Success') {
+            //                             res.send({
+            //                                 email_msg: 'sent msg',
+            //                                 mobile_otp: 'otp send success',
+            //                                 data: info.response
+            //                             })
+            //                         }
+            //                         else {
+            //                             res.send({
+            //                                 email_msg: 'sent msg',
+            //                                 mobile_otp: 'otp send failed!',
+            //                                 data: info.response
+            //                             })
+            //                         }
+            //                     })
+            //                 // console.log(result)                       
+            //             })
+            //     }
+            // })
         }
         else {
             res.json({
