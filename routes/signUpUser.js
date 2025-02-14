@@ -16,6 +16,7 @@ router.post("/addwallet", SignupController.walletadd);
 router.get("/usertypelist", SignupController.GetUserTypeList);
 router.get("/findpromocode/:type_property_id/:code",SignupController.findpromocode);
 router.get("/finduserwithsubscription/:id", SignupController.finduserwithsubscriptionlist);
+router.get("/choosepackage/:user_id/:type_id", SignupController.choosePackage);
 router.get("/commisiondetail/:id/:type_id", SignupController.findUserPromoCodeDetail);
 router.post("/buypack", SignupController.buypack);
 router.post("/loginwithoutpassword", SignupController.loginUserwithoutPassword);

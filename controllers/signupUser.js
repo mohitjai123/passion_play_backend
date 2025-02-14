@@ -641,6 +641,40 @@ var finduserwithsubscriptionlist = async (req, res) => {
     next(err)
   }
 };
+
+var choosePackage = async (req, res) => {
+  try {
+    con.connect(function (err) {
+      if (err) throw err;
+      con.query(`UPDATE customers SET type_property_id=${req.params.type_id}  WHERE id=${req.params.user_id}`, 
+        function (err2, result, result1) {
+        if (err2) {
+          return next(new ErrorResponse(err, 400))
+        }
+        else {
+          con.query(`SELECT * FROM package WHERE pack_type=${req.params.type_id}`, 
+            function (err1, data, fields1) {
+            if (err1) {
+              return next(new ErrorResponse(err, 400))
+            }
+            else {
+              res.status(200).json({
+                success: true,
+                msg: "find success",
+    
+                planlist: data
+              });
+            }
+          })  
+        }
+         
+    });
+  });
+  } catch (err) {
+    next(err)
+  }
+};
+
 var buypack = async (req, res, next) => {
   try {
     var userdata;
@@ -665,6 +699,7 @@ var buypack = async (req, res, next) => {
       User.findOne({ where: { id: req.body.user_id } })
         .then(userdata => {
           usertypepropertyid = userdata.type_property_id
+          console.log("syam"+usertypepropertyid)
           con.connect(function (err) {
             if (err) throw err;
             // con.query("SELECT Orders.OrderID, Customers.CustomerName, Orders.OrderDate FROM Orders INNER JOIN Coustmers ON Order.CustomerID=Customers.Customers.CustomerID", function (err, result, fields) {
@@ -680,21 +715,25 @@ var buypack = async (req, res, next) => {
                     }
                     else {
                       promouserdetail.push(promouser[0])
-                      console.log(promouser)
+                     
                       const promousertypeid = promouser[0].type_property_id
-                      promousertypeid
+                      
+                      console.log("ram"+promousertypeid)
                       con.query(`SELECT * FROM commision WHERE user_type=? AND 	forUser=?`, [promousertypeid, parseInt(usertypepropertyid)], function (err, commisiondetail, fields) {
                         if (err) {
                           return next(new ErrorResponse(err, 400))
                         }
                         else {
                           var commisionamount;
-                          if (commisiondetail[0].commision_type === 1) {
+                          if (commisiondetail[0]?.commision_type === 1) {
                             commisionamount = commisiondetail[0].amount
                           }
-                          else if (commisiondetail[0].commision_type === 2) {
+                          else if (commisiondetail[0]?.commision_type === 2) {
                             const precentageamount = req.body.total_amount * commisiondetail[0].amount / 100;
                             commisionamount = precentageamount
+                          }
+                          else{
+                            commisionamount = 0
                           }
                           addwalletcall(req.body.promocode_user_id, commisionamount)
                         }
@@ -1962,7 +2001,7 @@ module.exports = {
   walletadd, GetUserTypeList, findpromocode, finduserwithsubscriptionlist, findUserPromoCodeDetail,
   buypack, loginUserwithoutPassword, authcheck, FetchEarningHistory,
   FetchSubEarningHistory, CheckMembershipexpiry, RenewBuyPack, Createsignupuser_promocode_details,
-  updatebyupack, findpromoVideoLink
+  updatebyupack, findpromoVideoLink,choosePackage
 };
 
 

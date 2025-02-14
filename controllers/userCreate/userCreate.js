@@ -352,7 +352,91 @@ var addUser = async (req, res, next) => {
             }
         }
         else {
-            return next(new ErrorResponse("Something Error", 400))
+           const promoter_code = `PC-${randomize('Aa0',8)}`;
+           const referpromocode = req.body.referpromocode;
+           const createpromodetaildata = {
+               referpromocode: referpromocode,
+           }
+           const data = {
+               name: req.body.name,
+               email: req.body.email,
+               mobileno: req.body.mobileno,
+               pwd: req.body.password,
+               // type: req.body.type,
+               // type_property_id: req.body.typeproperty_id,
+               type: '',
+               type_property_id: '',
+               status: "0",
+               new_user_payment_status:"0",
+               image_path: null,
+               image: null,
+               promoter_code: promoter_code,
+               promoter_code_user_id: req.body.promoter_code_user_id
+           }
+
+           if (data.name && data.email && data.mobileno && data.pwd ) {
+               // const callapi = await UserCreate.CreateUser(data)
+               const callapi = await UserCreate.CreateUser(data)
+               if (callapi.success === true) {
+                   const callfun1 = async () => {
+                       const callmembership = await UserCreate.createMembershipTable(callapi.result.id)
+                       //  const pi = await callmembership
+                       if (callmembership.success === true) {
+                           console.log('create membership table')
+                           const fun2 = async () => {
+                               const callsignupuserpromodetailcreate = await UserCreate.CreateSignUpCreatePromoDetail(createpromodetaildata, callapi.result.id, callmembership.result.id)
+                               //   const p2 = await callsignupuserpromodetailcreate
+                               if (callsignupuserpromodetailcreate.msg === 'Success update subcription id' && callsignupuserpromodetailcreate.success === true) {
+                                   res.status(200).json({
+                                       success: true,
+                                       msg: "User Account Create",
+                                       result: callapi.result,
+                                       // procode_status: resu.result
+                                   });
+                               }
+                               else {
+                                   return next(new ErrorResponse("update customer table failed", 400))
+                               }
+                           }
+                           fun2()
+
+                       }
+                       else {
+                           return next(new ErrorResponse("membershiptable not create", 400))
+                       }
+                   }
+                   callfun1()
+                   // const callmembership = UserCreate.createMembershipTable(callapi.result.id)
+                   // const pi = await callmembership
+                   // if (pi.success === true) {
+                   //     console.log('create membership table')
+                   //     const callsignupuserpromodetailcreate = UserCreate.CreateSignUpCreatePromoDetail(createpromodetaildata, callapi.result.id, pi.result.id)
+                   //     const p2 = await callsignupuserpromodetailcreate
+                   //     console.log(p2)
+                   //     if (p2.msg === 'Success update subcription id' && p2.success === true) {
+                   //         res.status(200).json({
+                   //             success: true,
+                   //             msg: "User Account Create",
+                   //             result: callapi.result,
+                   //             // procode_status: resu.result
+                   //         });
+                   //     }
+                   //     else {
+                   //         return next(new ErrorResponse("update customer table failed", 400))
+                   //     }
+                   // }
+                   // else {
+                   //     return next(new ErrorResponse("membershiptable not create", 400))
+                   // }
+               }
+               else {
+                   return next(new ErrorResponse("user table not create", 400))
+               }
+           }
+           else {
+               return next(new ErrorResponse("all field is required", 400))
+           }
+            // return next(new ErrorResponse("Something Error", 400))
         }
     } catch (err) {
         // next(err)
