@@ -176,4 +176,36 @@ router.get('/getHomeBannerBannerlist', async (req, res, next) => {
         })
     }
 })
+
+router.get('/isHideShow', async (req, res, next) => {
+    try {
+       
+        con.connect(function (err) {
+            if (err) throw err;
+            
+            con.query("SELECT * FROM tbl_hideshow", function (err, result, fields) {
+            if (err) {
+                    res.send({
+                        msg: 'Invalid Request'
+                    })
+                }
+                else {
+                    res.send({
+                        msg: 'list find success',
+                        result: result
+                    })
+                }
+
+            });
+
+        });
+    }
+    catch (err) {
+        console.log('Error' + err)
+        res.send({
+            msg: 'something error'
+        })
+    }
+})
+
 module.exports = router;
