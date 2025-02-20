@@ -52,7 +52,7 @@ router.post('/fetchhomeCrouselvideotypeList', async (req, res, next) => {
     const category_id = req.body.category_id;
     const limit = req.body.limit
     if (category_id === '3' || category_id === '5' || category_id === '9') {
-      const videotype = req.body.videotype==='kidzjoy original'? "Kids Knowledge":req.body.videotype;
+      const videotype = req.body.videotype==='Passion Play original'? "Kids Knowledge":req.body.videotype;
       if (videotype && limit) {
         con.connect(function (err) {
           if (err) throw err;
@@ -83,7 +83,7 @@ router.post('/fetchhomeCrouselvideotypeList', async (req, res, next) => {
       }
     }
     else if (category_id === '4') {
-      const show_type = req.body.videotype==='kidzjoy original'? "Kids Knowledge":req.body.videotype;;
+      const show_type = req.body.videotype==='Passion Play original'? "Kids Knowledge":req.body.videotype;;
       if (show_type && limit) {
         con.connect(function (err) {
           if (err) throw err;
@@ -195,7 +195,7 @@ router.post('/fetchhomeCrouselvideotype_view_allList', async (req, res, next) =>
     const category_id = req.body.category_id;
     // const limit = req.body.limit
     if (category_id === '3' || category_id === '5' || category_id === '9') {
-      const videotype = req.body.videotype==='kidzjoy original'? "Kids Knowledge":req.body.videotype;
+      const videotype = req.body.videotype==='Passion Play original'? "Kids Knowledge":req.body.videotype;
       if (videotype) {
         con.connect(function (err) {
           if (err) throw err;
@@ -226,7 +226,7 @@ router.post('/fetchhomeCrouselvideotype_view_allList', async (req, res, next) =>
       }
     }
     else if (category_id === '4') {
-      const show_type = req.body.videotype==='kidzjoy original'? "Kids Knowledge":req.body.videotype;;
+      const show_type = req.body.videotype==='Passion Play original'? "Kids Knowledge":req.body.videotype;;
       if (show_type) {
         con.connect(function (err) {
           if (err) throw err;
