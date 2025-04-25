@@ -8,6 +8,7 @@ router.post("/createuser", CreateUsercontroller.addUser);
 router.post("/loginuser", CreateUsercontroller.loginUser);
 router.post("/checkuser", CreateUsercontroller.CheckMembershipexpiry);
 router.get("/finduserwallet/:user_id", CreateUsercontroller.findUserWalletAmount);
+router.get("/flag", CreateUsercontroller.flagStatus);
 
 
 

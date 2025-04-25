@@ -1,4 +1,6 @@
 var db = require("../../config/database");
+const con = require('../../config/db_config');
+
 const { Op } = require("sequelize");
 var ErrorResponse = require('../../utils/errorResponse');
 var mysql = require("mysql2");
@@ -907,6 +909,7 @@ var CheckMembershipexpiry = async (req, res, next) => {
         next(err)
     }
 }
+
 var findUserWalletAmount=async(req,res,next)=>{
     try{
         UserWallet.findOne({
@@ -928,7 +931,37 @@ var findUserWalletAmount=async(req,res,next)=>{
     }
 }
 
+var flagStatus=async(req,res,next)=>{
+     try{
+            con.connect(function (err) {
+                if (err) throw err;
+                const query='SELECT  flag FROM  tbl_flagstatus where id=? AND status=1';
+                con.query(query,['1'],function(err,result){
+                    if(err){
+                        res.json({
+                            msg:'Invalid Request',
+                            err:err
+                        })
+                    }
+                    else{
+                        res.json({
+                            msg:'List Find Success',
+                            result:result[0]
+                        })
+                       
+                    }
+                })
+            })
+        }
+        catch(err){
+            res.json({
+                msg:'Invalid Request',
+                err:err
+            })
+        }
+}
+
 
 module.exports = {
-    addUser, loginUser, CheckMembershipexpiry,findUserWalletAmount
+    addUser, loginUser, CheckMembershipexpiry,findUserWalletAmount,flagStatus
 }
