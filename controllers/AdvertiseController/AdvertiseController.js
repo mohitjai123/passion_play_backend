@@ -18,7 +18,7 @@ var fetchad = async (req, res) => {
             "sub_category_id": subcategory_id,
             "video_length": "400000"
         }
-        axios.post('https://cinemaadm.testersgroup.com/api/get-adv', apidata)
+        axios.post('https://adminapp.passionplay.live/api/get-adv', apidata)
             .then(respons => {
                 console.log(respons)
                 res.status(200).json({
@@ -155,7 +155,7 @@ var videoadvertiseLists= async (req, res) => {
                             </VideoClicks>
 <MediaFiles>
 <MediaFile delivery="progressive" type="video/mp4">
-<![CDATA[ https://cinemaadm.testersgroup.com/storage/a_files/1654088104_animation sample video 2+min.mp4 ]]>
+<![CDATA[ https://adminapp.passionplay.live/storage/a_files/1654088104_animation sample video 2+min.mp4 ]]>
 </MediaFile>
 </MediaFiles>
 </Linear>
@@ -198,7 +198,7 @@ var videoadvertiseList = async (req, res) => {
                     if (result.length != 0) {
                         const offset = result[0].skip_ad_option === 1 ? `skipoffset="00:00:05"` : 'skipoffset=""'
                         if (result && result[0].type === 'video') {
-                            const url = `https://cinemaadm.testersgroup.com${result[0].file_path}`
+                            const url = `https://adminapp.passionplay.live${result[0].file_path}`
                             const redirect = `${result[0].url}`
                             let data = `
                     <VAST version="3.0">
@@ -242,7 +242,7 @@ var videoadvertiseList = async (req, res) => {
                             res.status(200).send(data);
                         }
                         else if (result && result[0].type === 'banner') {
-                            const url = `https://cinemaadm.testersgroup.com${result[0].file_path}`;
+                            const url = `https://adminapp.passionplay.live${result[0].file_path}`;
                             const redirect = `${result[0].url}`
 
                             let data1 = `
@@ -276,7 +276,7 @@ var videoadvertiseList = async (req, res) => {
                             res.status(200).send(data1);
                         }
                         else if (result && result[0].type === 'textpopup') {
-                            const url = `https://cinemaadm.testersgroup.com${result[0].file_path}`;
+                            const url = `https://adminapp.passionplay.live${result[0].file_path}`;
                             const redirect = `${result[0].url}`
 
                             let data2 = `
@@ -425,7 +425,7 @@ var saveVideocounter = async (req, res) => {
 }
 var getvideoxmlfile = async (req, res) => {
     try {
-        const videolink = 'https://cinemaadm.testersgroup.com/storage/subcategory_files/1642761316_Dweep-SINGING STAR.mp4'
+        const videolink = 'https://adminapp.passionplay.live/storage/subcategory_files/1642761316_Dweep-SINGING STAR.mp4'
         let data = `
         <VAST version="3.0">
         <Ad id="1620399">

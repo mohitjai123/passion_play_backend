@@ -4,7 +4,7 @@
 // }
 
 module.exports={
-    razorIdkey:'rzp_test_gqVuKr7AV8P8GP',
-    razorIdSecret:'4zTrr6cQ7mM6CifrS2dKn4xu'
+    razorIdkey:'rzp_test_7pErzZ5nEvMQzQ',
+    razorIdSecret:'q1yngQakdNdQzRHJqxPwyBU8'
 }
 

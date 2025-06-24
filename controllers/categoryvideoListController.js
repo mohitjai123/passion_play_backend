@@ -75,7 +75,9 @@ var getcategoryVideoList = async (req, res) => {
                 if (err) throw err;
                 const query = `SELECT	*
                 FROM videoUploads
-                WHERE category_id=? AND (subcategory_id IN (SELECT id
+                WHERE category_id=?
+                AND status = "1"
+                AND (subcategory_id IN (SELECT id
                                            FROM subcategory
                                            WHERE status = "1"))
                 `

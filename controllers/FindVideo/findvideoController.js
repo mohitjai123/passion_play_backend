@@ -116,10 +116,115 @@ var FindvideoDetail = async (req, res, next) => {
         })
     }
 };
+var getOrder = async(req,res)=>{
+    try {
+        const order_id = req.query.order_id;
+        con.connect(function (err) {
+            if (err) throw err;
+            const query = `SELECT * FROM tbl_payment_order WHERE order_id = ?`
+            con.query(query, [order_id], function (error, result) {
+                if (error) {
+                    res.json({
+                        message: 'Invalid Request',
+                        error: error,
+                        success: false
+                    })
+                }
+                else {
+                    if(result[0].status == 'SUCCESS'){
+                        res.json({
+                            message: 'Payment already success',
+                            success: true
+                        })
+                    }else{
+                        res.json({
+                            message: 'Result',
+                            result: result,
+                            success: true
+                        })
+                    }
+                  
+                }
+            })
+        })
+    }
+    catch (err) {
+        res.json({
+            message: err
+        })
+    }
+};
+var processingOrder = async(req,res)=>{
+    try {
+        const { order_id, txn_amount, status } = req.body;
+        console.log(req.body);
+        if(!order_id || !txn_amount || !status) {
+            res.json({
+                message: 'Missing payment details',
+                success: false
+            },400)
+        }
+       
+        con.connect(function (err) {
+            if (err) throw err;
+            const query = `SELECT * FROM tbl_payment_order WHERE order_id = ?`
+            con.query(query, [order_id], function (error, result) {
+                if (error) {
+                    res.json({
+                        message: 'Invalid Request',
+                        error: error,
+                        success: false
+                    })
+                }
+                else if(result.length>0) {
+                    if(result[0].status == 'SUCCESS'){
+                        res.json({
+                            message: 'Order already success',
+                            success: true
+                        },200)
+                    }else{
+                        const query = `UPDATE tbl_payment_order SET amount=?,status=? WHERE order_id =?`
+                        con.query(query,[txn_amount,status,order_id],  function (error1, result1) {
+                            if (error1) {
+                                 res.status(400).json({
+                                    message: 'Invalid Request',
+                                    error: error,
+                                    success: false
+                                })
+                            }
+                            else {
+                                return res.json({
+                                    status:200,
+                                    message:"success",
+                                    type:result[0].type
 
-
+                                })
+                            }
+                        })
+                    }
+                   
+                   
+                }else{
+                    res.json({
+                        message: 'Order not found',
+                        success: false
+                    },400)
+                  
+                }
+            })
+           
+        })
+    }
+    catch (err) {
+        res.json({
+            message: err
+        })
+    }
+};
 
 
 module.exports = {
-    FindvideoDetail
+    FindvideoDetail,
+    getOrder,
+    processingOrder
 }

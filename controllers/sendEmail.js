@@ -71,14 +71,14 @@ var sendEmail = async (req, res) => {
                                     port: 587,
                                     secure: false, // true for 465, false for other ports
                                     auth: {
-                                    user: 'bhanudaksh140396@gmail.com', // replace with your Mailtrap username
-                                    pass: 'tjzxophalqmeqdqc', // replace with your Mailtrap password
+                                    user: 'ottrajsiverma@gmail.com', // replace with your Mailtrap username
+                                    pass: 'euxxbxgskjnctvkt', // replace with your Mailtrap password
                                     }
                                 });
                                 
                                 // Configure the mailOptions object
                                 const mailOptions = {
-                                    from: 'bhanudaksh140396@gmail.com',
+                                    from: 'ottrajsiverma@gmail.com',
                                     to: req.body.email,
                                     subject: 'Signup Verification',
                                     html: `<!DOCTYPE html>
@@ -146,7 +146,72 @@ var sendEmail = async (req, res) => {
                                 });
 
 
+                            // let transporter = nodemailer.createTransport(smtpTransport({
+                            //     //  service:"gmail",
+                            //     // host: "giowm1055.siteground.biz",
+                            //     host:"smtp.gmail.com",
+                            //     port: 587,
+                            //     debug: true,
+                            //     secure: false, // true for 465, false for other ports
+                            //     auth: {
+                            //         // user:'rajukumar1995singh@gmail.com',
+                            //         user: 'ottrajsiverma@gmail.com', // generated ethereal user
+                            //         pass: 'euxxbxgskjnctvkt', // generated ethereal password
+                            //         //    pass:""
+                            //     }
+                            //     ,
+                            //     tls: {
+                            //         // do not fail on invalid certs
+                            //         rejectUnauthorized: true
+                            //     }
+                            // }));
+                            // const handlebarOptions = {
+                            //     viewEngine: {
+                            //         extName: ".handlebars",
+                            //         partialsDir: path.resolve('././views'),
+                            //         defaultLayout: false,
+                            //     },
+                            //     viewPath: path.resolve('././views'),
+                            //     extName: ".handlebars"
+                            // }
+                            // transporter.use('compile', hbs(handlebarOptions))
+                           
+                            // const message = {
+                            //     from: 'ottrajsiverma@gmail.com', // sender address
+                            //     to: 'bhanudaksh@gmail.com', // list of receivers
+                            //     subject: "Signup Verification", // Subject line
+                                
+                            //     template: 'mail',
+                            //     context: {
+                            //         otp: otp,
+                            //         text: "Thank you for creating an account on Passion Play, Kindly use following OTP for account verification"
+                            //     }
+                            // };
+
                             
+
+                            // transporter.sendMail(message, function (error, info) {
+                            //     if (error) {
+                            //         res.status(400).send({
+                            //             success: false,
+                            //             email_msg: "otp send failed!",
+                            //             email_error: error,
+                            //         })
+                                   
+                            //     }
+                            //     else {
+                            //         EmailOtp.create({
+                            //             email: req.body.email,
+                            //             otp: otp
+                            //         });
+                            //         res.status(200).send({
+                            //             success: true,
+                            //             email_msg: 'sent msg',
+                            //             data: info.response
+                            //         })
+                                   
+                            //     }
+                            // })
 
                         }
                         else {
@@ -158,7 +223,7 @@ var sendEmail = async (req, res) => {
                     }
                     else {
                         let transporter = nodemailer.createTransport(smtpTransport({
-                             service:"gmail",
+                             service:"smtp.gmail.com",
                             // host: "giowm1055.siteground.biz",
                             // host:"smtpout.secureserver.net",//587 for server
                             port: 587,
@@ -166,8 +231,8 @@ var sendEmail = async (req, res) => {
                             secure: false, // true for 465, false for other ports
                             auth: {
                                 // user:'rajukumar1995singh@gmail.com',
-                                user: 'bhanudaksh140396@gmail.com', // generated ethereal user
-                                pass: 'tjzxophalqmeqdqc', // generated ethereal password
+                                user: 'ottrajsiverma@gmail.com', // generated ethereal user
+                                pass: 'euxxbxgskjnctvkt', // generated ethereal password
                                 //    pass:""
                             }
                             ,
@@ -187,9 +252,12 @@ var sendEmail = async (req, res) => {
 
                         }
                         transporter.use('compile', hbs(handlebarOptions))
-                       
+                        // transporter.use('compile',hbs({
+                        //     viewEngine:'express-handlebars',
+                        //     viewPath:'views/'
+                        // }));
                         const message = {
-                            from: 'bhanudaksh140396@gmail.com', // sender address
+                            from: 'ottrajsiverma@gmail.com', // sender address
                             to: req.body.email, // list of receivers
                             subject: "Signup Verification", // Subject line
                             // text: "Hello world?", // plain text body
@@ -201,6 +269,13 @@ var sendEmail = async (req, res) => {
                             }
                         };
 
+                        // transporter.verify(function (error, success) {
+                        //     if (error) {
+                        //       console.log(error);
+                        //     } else {
+                        //       console.log("Server is ready to take our messages");
+                        //     }
+                        //   });
 
                         transporter.sendMail(message, function (error, info) {
                             if (error) {
@@ -209,7 +284,33 @@ var sendEmail = async (req, res) => {
                                     email_msg: "otp send failed!",
                                     email_error: error,
                                 })
-                             
+                                // let data = EmailOtp.create({
+                                //     email: req.body.email,
+                                //     otp: otp
+                                // })
+                                //     .then(result => {
+                                //         axios.get(`https://www.smsgatewayhub.com/api/mt/SendSMS?APIKey=pZ1CggXbQ0unqpvTeC1dtA&senderid=KIDJOY&channel=2&DCS=0&flashsms=0&number=${mobileno}&text=Dear User, ${otp} is your OTP to verify your account on Passion Play Platform. Please do not share the OTP with anyone. www.Passion Play.org&route=DLT ROUTE&EntityId=1201162322694216177&dlttemplateid=1207163317765938881`)
+                                //             .then(response => {
+                                //                 if (response.data.ErrorMessage === 'Success') {
+                                //                     res.status(200).send({
+                                //                         success: true,
+                                //                         email_msg: "otp send failed!",
+                                //                         mobile_otp: 'otp send success',
+                                //                         email_error: error,
+                                //                     })
+                                //                 }
+                                //                 else {
+                                //                     res.status(400).send({
+                                //                         success: false,
+                                //                         email_msg: "otp send failed!",
+                                //                         mobile_otp: 'otp send failed!',
+                                //                         email_error: error,
+                                //                         mbile_error: response.data
+                                //                     })
+                                //                 }
+
+                                //             })                       
+                                //     })
 
                             }
                             else {
@@ -222,7 +323,32 @@ var sendEmail = async (req, res) => {
                                     email_msg: 'sent msg',
                                     data: info.response
                                 })
-                               
+                                // let data = EmailOtp.create({
+                                //     email: req.body.email,
+                                //     otp: otp
+                                // })
+                                //     .then(result => {
+                                //         axios.get(`https://www.smsgatewayhub.com/api/mt/SendSMS?APIKey=pZ1CggXbQ0unqpvTeC1dtA&senderid=KIDJOY&channel=2&DCS=0&flashsms=0&number=${mobileno}&text=Dear User, ${otp} is your OTP to verify your account on Passion Play Platform. Please do not share the OTP with anyone. www.Passion Play.org&route=DLT ROUTE&EntityId=1201162322694216177&dlttemplateid=1207163317765938881`)
+                                //             .then(response => {
+                                //                 // console.log(response.data)
+                                //                 if (response.data.ErrorMessage === 'Success') {
+                                //                     res.status(200).send({
+                                //                         success: true,
+                                //                         email_msg: 'sent msg',
+                                //                         mobile_otp: 'otp send success',
+                                //                         data: info.response
+                                //                     })
+                                //                 }
+                                //                 else {
+                                //                     res.status(200).send({
+                                //                         success: true,
+                                //                         email_msg: 'sent msg',
+                                //                         mobile_otp: 'otp send failed!',
+                                //                         data: info.response
+                                //                     })
+                                //                 }
+                                //             })
+                                //     })
                             }
                         })
                     }
@@ -305,16 +431,16 @@ var sendEmailOld = async (req, res) => {
                         if (findpromodecodedetail) {
                             console.log(findpromodecodedetail)
                             let transporter = nodemailer.createTransport(smtpTransport({
-                                    service:"gmail",
+                                    service:"smtp.gmail.com",
                                 // host: "giowm1055.siteground.biz",
-                                  host:"smtp.gmail.com",
+                                //   host:"smtp.gmail.com",
                                 port: 587,
                                 debug: true,
                                 secure: false, // true for 465, false for other ports
                                 auth: {
                                     // user:'rajukumar1995singh@gmail.com',
-                                    user: 'bhanudaksh140396@gmail.com', // generated ethereal user
-                                    pass: 'tjzxophalqmeqdqc', // generated ethereal password
+                                    user: 'ottrajsiverma@gmail.com', // generated ethereal user
+                                    pass: 'euxxbxgskjnctvkt', // generated ethereal password
                                     //    pass:""
                                 }
                                 ,
@@ -440,16 +566,16 @@ var sendEmailOld = async (req, res) => {
 
                         // }
                         let transporter = nodemailer.createTransport(smtpTransport({
-                                service:"gmail",
+                                service:"smtp.gmail.com",
                             // host: "giowm1055.siteground.biz",
-                             host:"smtp.gmail.com",
+                            //  host:"smtp.gmail.com",
                             port: 587,
                             debug: true,
                             secure: false, // true for 465, false for other ports
                             auth: {
                                 // user:'rajukumar1995singh@gmail.com',
-                                user: 'bhanudaksh140396@gmail.com', // generated ethereal user
-                                pass: 'tjzxophalqmeqdqc', // generated ethereal password
+                                user: 'ottrajsiverma@gmail.com', // generated ethereal user
+                                pass: 'euxxbxgskjnctvkt', // generated ethereal password
                                 //    pass:""
                             }
                             ,
@@ -637,16 +763,16 @@ var sendEmailForMobileapp = async (req, res) => {
                         if (findpromodecodedetail) {
                             console.log(findpromodecodedetail)
                             let transporter = nodemailer.createTransport(smtpTransport({
-                                   service:"gmail",
+                                   service:"smtp.gmail.com",
                                 // host: "giowm1055.siteground.biz",
-                                  host:"smtp.gmail.com",
+                                //   host:"smtp.gmail.com",
                                 port: 587,
                                 debug: true,
                                 secure: false, // true for 465, false for other ports
                                 auth: {
                                     // user:'rajukumar1995singh@gmail.com',
-                                    user: 'bhanudaksh140396@gmail.com', // generated ethereal user
-                                    pass: 'tjzxophalqmeqdqc', // generated ethereal password
+                                    user: 'ottrajsiverma@gmail.com', // generated ethereal user
+                                    pass: 'euxxbxgskjnctvkt', // generated ethereal password
                                     //    pass:""
                                 }
                                 ,
@@ -772,16 +898,16 @@ var sendEmailForMobileapp = async (req, res) => {
 
                         // }
                         let transporter = nodemailer.createTransport(smtpTransport({
-                               service:"gmail",
+                               service:"smtp.gmail.com",
                             // host: "giowm1055.siteground.biz",
-                              host:"smtp.gmail.com",
+                            //   host:"smtp.gmail.com",
                             port: 587,
                             debug: true,
                             secure: false, // true for 465, false for other ports
                             auth: {
                                 // user:'rajukumar1995singh@gmail.com',
-                                user: 'bhanudaksh140396@gmail.com', // generated ethereal user
-                                pass: 'tjzxophalqmeqdqc', // generated ethereal password
+                                user: 'ottrajsiverma@gmail.com', // generated ethereal user
+                                pass: 'euxxbxgskjnctvkt', // generated ethereal password
                                 //    pass:""
                             }
                             ,
@@ -923,14 +1049,14 @@ var sendForgetPasswordsendemail = async (req, res) => {
                 port: 587,
                 secure: false, // true for 465, false for other ports
                 auth: {
-                user: 'bhanudaksh140396@gmail.com', // replace with your Mailtrap username
-                pass: 'tjzxophalqmeqdqc', // replace with your Mailtrap password
+                user: 'ottrajsiverma@gmail.com', // replace with your Mailtrap username
+                pass: 'euxxbxgskjnctvkt', // replace with your Mailtrap password
                 }
             });
             
             // Configure the mailOptions object
             const mailOptions = {
-                from: 'bhanudaksh140396@gmail.com',
+                from: 'ottrajsiverma@gmail.com',
                 to: req.body.email,
                 subject: 'Signup Verification',
                 html: `<!DOCTYPE html>
@@ -1005,8 +1131,8 @@ var sendForgetPasswordsendemail = async (req, res) => {
             //     secure: false, // true for 465, false for other ports
             //     auth: {
             //         // user:'rajukumar1995singh@gmail.com',
-            //         user: 'bhanudaksh140396@gmail.com', // generated ethereal user
-            //         pass: 'tjzxophalqmeqdqc', // generated ethereal password
+            //         user: 'ottrajsiverma@gmail.com', // generated ethereal user
+            //         pass: 'euxxbxgskjnctvkt', // generated ethereal password
             //         //    pass:""
             //     }
             //     ,
@@ -1131,14 +1257,14 @@ var otpsendFunction = async (mobileno, email) => {
         const otp = randomize('0000')
         if (mobileno && email && otp) {
             let transporter = nodemailer.createTransport(smtpTransport({
-                    service:"gmail",
+                    service:"smtp.gmail.com",
                 // host: "giowm1055.siteground.biz",
-                port: 465,
+                port: 587,
                 debug: true,
                 secure: false, // true for 465, false for other ports
                 auth: {
-                    user: 'bhanudaksh140396@gmail.com', // generated ethereal user
-                    pass: 'tjzxophalqmeqdqc', // generated ethereal password
+                    user: 'ottrajsiverma@gmail.com', // generated ethereal user
+                    pass: 'euxxbxgskjnctvkt', // generated ethereal password
                 }
                 ,
                 tls: {
@@ -1414,14 +1540,14 @@ var findEmailandSendOtp = async (req, res) => {
             .then(result => {
                 if (result.length > 0) {
                     let transporter = nodemailer.createTransport({
-                        //  service:"gmail",
-                        host: "giowm1128.siteground.biz",
-                        port: 465,
+                         service:"smtp.gmail.com",
+                        // host: "giowm1128.siteground.biz",
+                        port: 587,
                         debug: true,
                         secure: true, // true for 465, false for other ports
                         auth: {
-                            user: 'bhanudaksh140396@gmail.com', // generated ethereal user
-                            pass: 'tjzxophalqmeqdqc', // generated ethereal password
+                            user: 'ottrajsiverma@gmail.com', // generated ethereal user
+                            pass: 'euxxbxgskjnctvkt', // generated ethereal password
                         },
                         tls: {
                             // do not fail on invalid certs

@@ -125,7 +125,10 @@ var FindvideoDetailRouter = require('./controllers/FindVideo/findVideoRouter')
 // new Routes
 var CreateUserRoute = require('./controllers/userCreate/createUserRoute');
 var PaymentgetwayOrder = require('./controllers/Paymentgetway/PaymentgetwayRoutes');
-var FundTransferFromWallet= require('./controllers/WalletTransferController/route')
+var FundTransferFromWallet= require('./controllers/WalletTransferController/route');
+
+var DeleteRoute = require('./controllers/DeleteAccount/deleteRoute')
+
 app.use('/',index)
 app.use('/api',SignupRouter)
 app.use('/api',UploadVideoRouter)
@@ -171,7 +174,9 @@ app.use('/api',FindvideoDetailRouter);
 app.use('/api',CreateUserRoute);
 app.use('/api',PaymentgetwayOrder);
 app.use('/api',FundTransferFromWallet);
-app.use('/api',reportContent)
+app.use('/api',reportContent);
+app.use('/api',DeleteRoute);
+
 
 app.use(errorHandler);
 

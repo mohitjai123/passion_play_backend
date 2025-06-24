@@ -11,6 +11,7 @@ const razorInstance = new Razorpay({
     key_id: keys.razorIdkey,
     key_secret: keys.razorIdSecret
 });
+const con = require('../../config/db_config');
 
 var order =  (req, res) => {
     try {
@@ -22,7 +23,7 @@ var order =  (req, res) => {
         else {
             if (req.body.code === '1') {
                 const options = {
-                    amount: parseInt(req.body.amount) * 100,
+                    amount: parseFloat(req.body.amount) * 100,
                     currency: "INR",
                     receipt: 'receipt#1',
                     payment_capture: 0,
@@ -36,13 +37,71 @@ var order =  (req, res) => {
                         })
                         // return next(new ErrorResponse(error, 400))
                     } else {
-                        PaymentDetail.create(
+                        // PaymentDetail.create(
+                        //     { payment_getway_order_id: order.id,user_id:req.body.user_id }
+                        // )
+                        //     .then(paymentcreateresponse => {
+                        //         return res.status(200).json({
+                        //             success: true, order: order
+                        //         })
+                        //     })
+                        //     .catch(err => {
+                        //         res.status(400).json({
+                        //             success: false,
+                        //             msg: 'Paymentdetail not created!',
+                        //         })
+                        //     })
+
+                         PaymentDetail.create(
                             { payment_getway_order_id: order.id,user_id:req.body.user_id }
                         )
                             .then(paymentcreateresponse => {
-                                return res.status(200).json({
-                                    success: true, order: order
-                                })
+                               const query = `SELECT * FROM customers WHERE id=?`
+                                con.query(query, [req.body.user_id], function (err, result) {
+                                    if (err) {
+                                        res.status(404).send({
+                                            msg: 'Invalid Request',
+                                            err: err
+                                        })
+                                    }
+                                    else {
+                                        if (result.length > 0) {
+                                            var type1 = '';
+                                            if(req.body.type)
+                                            {
+                                               type1  = req.body.type;
+                                            }else
+                                            {
+                                               type1 = '';
+                                            }
+                                            const query4 = `INSERT INTO tbl_payment_order (order_id,amount,firstname,phone,email,status,user_id,payment_mode,type)
+                                            VALUES ('${order.id}','${parseFloat(req.body.amount) * 1}','${result[0].name}','${result[0].mobileno}','${result[0].email}','Pending','${req.body.user_id}','2','${type1}')`;
+                                            con.query(query4,function (err, result3, fields) {
+                                            if (err) {
+                                            return  res.json({
+                                                    message: 'Invalid Request',
+                                                    error: err,
+                                                    success: false
+                                                    })
+                                                }
+                                            else {
+                                                return res.status(200).json({
+                                                    success: true, order: order
+                                                })
+                                            }
+                                            })
+                                        }
+                                        else {
+                                           return res.status(200).send({
+                                                msg: 'Detail Not Found',
+                                                result: result
+                                            })
+                                        }
+                
+                                    }
+                                });
+                                   
+                               
                             })
                             .catch(err => {
                                 res.status(400).json({
@@ -123,7 +182,58 @@ var payment = async (req, res) => {
 //         next(err)
 //     }
 // }
+
+var getMemberShipDetails = async(req,res)=>{
+    try {
+        const userid = req.body.user_id;
+        const orderid = req.body.order_id;
+        con.connect(function (err) {
+            if (err) throw err;
+            const query = `SELECT * FROM membershipusers WHERE user_id = ? ORDER BY id DESC`
+            con.query(query, [userid], function (error, result) {
+                if (error) {
+                    res.json({
+                        message: 'Invalid Request',
+                        error: error,
+                        success: false
+                    })
+                }
+                else {
+                        const query1 = "SELECT * FROM tbl_payment_order WHERE order_id = ? ORDER BY id DESC"
+                        con.query(query1, [orderid], function (error1, result1){
+                                if(error1) {
+                                    res.json({
+                                        message: 'Invalid Request',
+                                        error: error,
+                                        success: false
+                                    })
+                                }
+                                else
+                                {
+                                
+                                res.json({
+                                message: 'Result',
+                                result: {
+                                    membershipDetails: result,
+                                    paymentDetails: result1
+                                },
+                                success: true
+                        })
+                                }
+                        })
+                        
+                  
+                }
+            })
+        })
+    }
+    catch (err) {
+        res.json({
+            message: err
+        })
+    }
+};
 module.exports = {
-    order, payment
+    order, payment,getMemberShipDetails
 }
 

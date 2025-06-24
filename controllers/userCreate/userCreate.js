@@ -486,7 +486,7 @@ var loginUser = async (req, res, next) => {
                                     if (memberresult) {
                                         if (memberresult.subscription_start_date && memberresult.subscription_end_date) {
                                             const callsubcheck = async () => {
-                                                const subsdata = await MembershipServices.newvalidatesubscriptiondate(memberresult.id)
+                                               const subsdata = await MembershipServices.newvalidatesubscriptiondate(memberresult.id)
                                                     .then(response => {
                                                         console.log(response)
                                                         if (response.success === true) {
@@ -909,7 +909,6 @@ var CheckMembershipexpiry = async (req, res, next) => {
         next(err)
     }
 }
-
 var findUserWalletAmount=async(req,res,next)=>{
     try{
         UserWallet.findOne({
@@ -930,7 +929,6 @@ var findUserWalletAmount=async(req,res,next)=>{
         next(err)
     }
 }
-
 var flagStatus=async(req,res,next)=>{
      try{
             con.connect(function (err) {
@@ -960,7 +958,6 @@ var flagStatus=async(req,res,next)=>{
             })
         }
 }
-
 
 module.exports = {
     addUser, loginUser, CheckMembershipexpiry,findUserWalletAmount,flagStatus

@@ -607,7 +607,7 @@ var findpromocode = async (req, res, next) => {
     next(err)
   }
 }
-var finduserwithsubscriptionlist = async (req, res) => {
+ var finduserwithsubscriptionlist = async (req, res) => {
   try {
     con.connect(function (err) {
       if (err) throw err;
@@ -812,7 +812,7 @@ var buypack = async (req, res, next) => {
                             subscriptiondataupdate, { where: { id: custoer_result.subscription_id } }
                           )
                             .then(response => {
-                              con.query(`UPDATE customers SET subscription_status=?, new_user_payment_status=?,status=?  WHERE id=? `, ["1", "1", "1", req.body.user_id],
+                              con.query(`UPDATE customers SET subscription_status=?,sub_exp_status=?, new_user_payment_status=?,status=?  WHERE id=? `, ["1","0", "1", "1", req.body.user_id],
                                 function (err, subresult, fields) {
                                   if (err) {
                                     res.status(400).json({
@@ -1672,6 +1672,7 @@ var RenewBuyPack = async (req, res, next) => {
     next(err)
   }
 }
+
 var Createsignupuser_promocode_details = async (req, res, next) => {
   try {
     const signupuserpromodetaildata = {
@@ -1723,7 +1724,7 @@ var updatebyupack = async (req, res, next) => {
                   .then(paymentres => {
                     // console.log(paymentres.payment_getway_order_id)
                     const payment_order_id = paymentres.payment_getway_order_id;
-                    var instance = new Razorpay({ key_id: 'rzp_test_gqVuKr7AV8P8GP', key_secret: '4zTrr6cQ7mM6CifrS2dKn4xu' })
+                    var instance = new Razorpay({ key_id: 'rzp_test_7pErzZ5nEvMQzQ', key_secret: 'q1yngQakdNdQzRHJqxPwyBU8' })
                     instance.orders.fetchPayments(payment_order_id)
                       .then(razerpaypyemntres => {
                         // console.log(razerpaypyemntres)

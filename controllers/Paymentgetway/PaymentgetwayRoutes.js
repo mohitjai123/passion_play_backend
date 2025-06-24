@@ -7,6 +7,7 @@ var paymentgetwayController = require("./paymentgetwaycontroller");
 router.post("/order", paymentgetwayController.order);
 router.get("/payments/:id",paymentgetwayController.payment);
 // router.get("/paymentsDetail/:id",paymentgetwayController.fetchorder);
+router.post("/membershipUsers",paymentgetwayController.getMemberShipDetails);
 
 
 module.exports = router;

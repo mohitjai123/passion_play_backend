@@ -5,9 +5,7 @@ var {protect} = require('../../middleware/auth');
 var findvideoController = require("./findvideoController");
 
 router.post("/findvideodetail", findvideoController.FindvideoDetail);
-
-
-
-
+router.get("/get-order", findvideoController.getOrder);
+router.post("/processing-order", findvideoController.processingOrder);
 
 module.exports = router;

@@ -117,7 +117,8 @@ router.post('/findsubcategorynamebyid/:id', async (req, res) => {
 router.post('/uploadvideofile', async (req, res) => {
 
     try {
-        
+       
+        console.log(req.body)
         const contenttype = req.body.contentType.split(',')
         var pic = req.files.videofile;
         var image = req.files.filename;
@@ -153,7 +154,6 @@ router.post('/uploadvideofile', async (req, res) => {
                             })
                             console.log(data.id)
                             await data.save();
-
                             const contentdetail = []
                             contenttype.forEach((item, index) => {
                                 contentdetail[index] = {
@@ -172,7 +172,7 @@ router.post('/uploadvideofile', async (req, res) => {
                             console.log(contentdetail)
                             let content = await ContentTypedb.bulkCreate(contentdetail)
                             // await content.save()
-                            return  res.send({ msg: 'Video Upload successfully!' });
+                                                        return  res.send({ msg: 'Video Upload successfully!' });
 
                             const fetchsendemaildata=await EmailService.sendEmail()
                             console.log(fetchsendemaildata)

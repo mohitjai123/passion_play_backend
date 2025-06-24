@@ -71,11 +71,12 @@ router.get("/gettalenthuntvideolistwithdetail", async (req, res) => {
               err: err
             });
           } else {
+            
             // fetch subcategory list
             con.connect(function (err) {
               if (err) throw err;
               con.query(
-                `SELECT * FROM subcategory WHERE category_id=1`,
+                `SELECT * FROM subcategory WHERE category_id=1 AND status="1"`,
                 function (err, subcategorylist, fields) {
                   if (err) {
                     res.send({
