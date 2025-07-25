@@ -483,6 +483,17 @@ var loginUser = async (req, res, next) => {
                             })
                                 .then(memberresult => {
                                     console.log(memberresult)
+                                    // device_token Store 
+                                    if(req.body.device_token)
+                                    {
+                                        User.update(
+                                            { device_token:  req.body.device_token},
+                                            { 
+                                                where: {email: username}
+                                            }
+                                        )
+                                    }
+                                    // End Device_token
                                     if (memberresult) {
                                         if (memberresult.subscription_start_date && memberresult.subscription_end_date) {
                                             const callsubcheck = async () => {
