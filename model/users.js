@@ -77,6 +77,10 @@ module.exports =(sequelize,DataTypes)=>{
             type:DataTypes.STRING,
             defaultValue:null,
          },
+          device_token:{
+            type:DataTypes.STRING,
+            defaultValue:null,
+         },
         createdAt: {
             type: DataTypes.DATE,
             defaultValue: DataTypes.NOW,

@@ -14,7 +14,12 @@ const Customer = db.customer;
 var moment = require('moment');
 const Uploadvideo=db.videoUpload;
 const con = require('../../config/db_config');
+const admin = require('firebase-admin');
+const serviceAccount = require('../../ott-71056-firebase-adminsdk-3fvet-4d13155b15.json');
 
+admin.initializeApp({
+  credential: admin.credential.cert(serviceAccount)
+});
 var FindvideoDetail = async (req, res, next) => {
     try {
         const video_id=req.body.video_id;
@@ -253,9 +258,48 @@ var appVersion = async(req,res)=>{
     }
 };
 
+var notificationSend = async(req,res)=>{
+    try {
+        
+        const registrationTokens = req.body.tokens;
+            const message = {
+            notification: {
+                title: req.body.title,
+                body: req.body.message,
+            },
+            tokens: registrationTokens,
+            };
+            
+            admin.messaging().sendEachForMulticast(message)
+        .then((response) => {
+            console.log('Notification sent:', response);
+            if (response.failureCount > 0) {
+            const failedTokens = [];
+            response.responses.forEach((resp, idx) => {
+                if (!resp.success) {
+                failedTokens.push(registrationTokens[idx]);
+                }
+            });
+            console.log('List of tokens that caused failures:', failedTokens); 
+            }
+            return res.send({message:'Notification',data:response});
+        })
+        .catch((error) => {
+            console.error('Error sending notification:', error);
+        
+        });
+    }
+    catch (err) {
+        res.json({
+            message: err
+        })
+    }
+};
+
 module.exports = {
     FindvideoDetail,
     getOrder,
     processingOrder,
-    appVersion
+    appVersion,
+    notificationSend
 }

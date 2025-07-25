@@ -38,7 +38,8 @@ var addUser = async (req, res, next) => {
                 new_user_payment_status:"0",
                 image_path: null,
                 image: null,
-                promoter_code_user_id: req.body.promoter_code_user_id
+                promoter_code_user_id: req.body.promoter_code_user_id,
+                device_token: req.body.device_token,
             }
             if (data.name && data.email && data.mobileno && data.pwd && data.type
                 && data.type_property_id
@@ -104,7 +105,8 @@ var addUser = async (req, res, next) => {
                 image_path: null,
                 image: null,
                 promoter_code: promoter_code,
-                promoter_code_user_id: req.body.promoter_code_user_id
+                promoter_code_user_id: req.body.promoter_code_user_id,
+                device_token: req.body.device_token,
             }
 
             if (data.name && data.email && data.mobileno && data.pwd && data.type
@@ -169,7 +171,7 @@ var addUser = async (req, res, next) => {
                 }
             }
             else {
-                return next(new ErrorResponse("all field is required", 400))
+                return next(new ErrorResponse("all field is required 1", 400))
             }
         }
         else if (typeproperty_id === '3') {
@@ -189,8 +191,8 @@ var addUser = async (req, res, next) => {
                 new_user_payment_status:"0",
                 image_path: null,
                 image: null,
-                promoter_code_user_id: req.body.promoter_code_user_id
-
+                promoter_code_user_id: req.body.promoter_code_user_id,
+                device_token: req.body.device_token,
             }
             if (data.name && data.email && data.mobileno && data.pwd && data.type
                 && data.type_property_id
@@ -281,7 +283,8 @@ var addUser = async (req, res, next) => {
                 city: req.body.city,
                 state: req.body.state,
                 pincode: req.body.pincode,
-                promoter_code_user_id: req.body.promoter_code_user_id
+                promoter_code_user_id: req.body.promoter_code_user_id,
+                device_token: req.body.device_token,
                 // refrelcode:req.body.refrelcode
             }
             console.log(data)
