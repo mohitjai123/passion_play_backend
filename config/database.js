@@ -1,7 +1,7 @@
 const { Sequelize, DataTypes } = require("sequelize");
 const Seequelize = require("sequelize");
 
-// const sequelize = new Sequelize("wwdpai_apicimena", "wwdpai_apicinema", "NvnX5LPT#ud2",{
+// const sequelize = new Sequelize("passionplay_db", "passionplay_users", "$NOJKqY4h2SW",{
 //   host: "localhost",
 //   port: "3306",
 //   dialect: "mysql",

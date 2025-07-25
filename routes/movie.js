@@ -536,7 +536,7 @@ router.post("/findmoviedetail/:id", (req, res) => {
                       }
                     });
                     con.query(
-                      "SELECT a.id, a.movie_id, a.content_id as contentid,b.name as contenttypename FROM admin_movie_content_mapping a JOIN content_type b ON a.content_id= b.id;",
+                      "SELECT a.id, a.movie_id, a.content_id as contentid,b.name as contenttypename FROM admin_movie_content_mapping a JOIN subcategory b ON a.content_id= b.id;",
                       function (err, contentresult, fields) {
                         if (err) {
                           res.status(404).send({

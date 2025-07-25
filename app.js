@@ -8,9 +8,11 @@ var cors = require('cors')
 var errorHandler = require('./middleware/error');
 const fs = require('fs')
 const dotenv = require('dotenv');
+
 dotenv.config();
 
 const app = express();
+
 // parse requests of content-type: application/json
 app.use(bodyParser.json());
 
@@ -195,7 +197,9 @@ app.use(errorHandler);
 //   });
 
 // set port, listen for requests
- const port = 7003;
+ const port = 7001;
+ 
+
 app.listen(port, "0.0.0.0", ()=>{
   console.log(`server is running at ${port}`)
 })

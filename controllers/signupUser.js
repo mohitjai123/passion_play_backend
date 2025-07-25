@@ -502,6 +502,7 @@ var walletadd = async (req, res, next) => {
 }
 var GetUserTypeList = async (req, res, next) => {
   try {
+   
     con.connect(function (err) {
       if (err) {
         return next(new ErrorResponse(err, 400))
@@ -535,9 +536,18 @@ var GetUserTypeList = async (req, res, next) => {
                       })
                       result.forEach((e) => {
                         e.packageprice;
+                        e.packageprice1;
                         packageresult.forEach((el) => {
                           if (e.property_id === `${el.pack_type}`) {
-                            e.packageprice = parseFloat(el.sales_price) -0
+                            e.packageprice = parseFloat(el.sales_price) -0;
+                            months = Math.floor(el.days / 30);
+                            days = el.days%30;
+                            if(days === 0)
+                            {
+                              e.value = months+' Month';
+                            }else{
+                              e.value = el.days+' Days';
+                            }
                             console.log(el)
                           }
                         })

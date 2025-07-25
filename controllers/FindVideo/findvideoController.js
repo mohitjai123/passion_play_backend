@@ -222,9 +222,40 @@ var processingOrder = async(req,res)=>{
     }
 };
 
+var appVersion = async(req,res)=>{
+    try {
+        
+        con.connect(function (err) {
+            if (err) throw err;
+            const query = `SELECT * FROM tbl_app_versions WHERE id = ?`
+            con.query(query, [1], function (error, result) {
+                if (error) {
+                    res.json({
+                        message: 'Invalid Request',
+                        error: error,
+                        success: false
+                    })
+                }
+                else {
+                    res.json({
+                        message: 'Result',
+                        result: result,
+                        success: true
+                    }) 
+                }
+            })
+        })
+    }
+    catch (err) {
+        res.json({
+            message: err
+        })
+    }
+};
 
 module.exports = {
     FindvideoDetail,
     getOrder,
-    processingOrder
+    processingOrder,
+    appVersion
 }
