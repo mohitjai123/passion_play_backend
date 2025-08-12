@@ -20,24 +20,31 @@ router.get('/showList', async (req, res) => {
         con.connect(function (err) {
             if (err) throw err;
             // con.query("SELECT Orders.OrderID, Customers.CustomerName, Orders.OrderDate FROM Orders INNER JOIN Coustmers ON Order.CustomerID=Customers.Customers.CustomerID", function (err, result, fields) {
-            con.query("SELECT a.id, a.title, a.category_id,a.status as showvideostatus, a.subcategory_id, b.name as subcategory_name FROM admin_show_table a JOIN subcategory b ON a.subcategory_id= b.id;", function (err, result, fields) {
-                if (err) {
+            // con.query("SELECT a.id, a.title, a.category_id,a.status as showvideostatus, a.subcategory_id, b.name as subcategory_name FROM admin_show_table a JOIN subcategory b ON a.subcategory_id= b.id;", function (err, result, fields) {
+            con.query(
+            "SELECT id, title, category_id,subcategory_id, status AS showvideostatus FROM admin_show_table",
+            function (err, result, fields) { 
+            if (err) {
                     res.send({
                         msg: 'list empty'
                     })
                 }
                 else {
-                    console.log(result);
-                    filterdata = result.filter((thing, index, self) =>
-                        index === self.findIndex((t) => (
-                            t.subcategory_id === thing.subcategory_id
-                        ))
-                    )
+                    // console.log(result);
+                    // filterdata = result.filter((thing, index, self) =>
+                    //     index === self.findIndex((t) => (
+                    //         t.subcategory_id === thing.subcategory_id
+                    //     ))
+                    // )
+                    // res.send({
+                    //     msg: 'list find success',
+                    //     result: filterdata.filter(el => {
+                    //         return el.showvideostatus == "1"
+                    //     })
+                    // })
                     res.send({
                         msg: 'list find success',
-                        result: filterdata.filter(el => {
-                            return el.showvideostatus == "1"
-                        })
+                        result: result
                     })
                 }
 

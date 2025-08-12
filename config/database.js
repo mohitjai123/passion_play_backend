@@ -1,20 +1,20 @@
 const { Sequelize, DataTypes } = require("sequelize");
 const Seequelize = require("sequelize");
 
-const sequelize = new Sequelize("passionplay_db", "passionplay_users", "$NOJKqY4h2SW",{
-  host: "localhost",
-  port: "3306",
-  dialect: "mysql",
-  pool: { max: 5, min: 0, idle: 10000 },
-  timezone: '+05:30'
-});
-
-// const sequelize = new Sequelize("passion_play", "root", "", {
+// const sequelize = new Sequelize("passionplay_db", "passionplay_users", "$NOJKqY4h2SW",{
 //   host: "localhost",
 //   port: "3306",
 //   dialect: "mysql",
 //   pool: { max: 5, min: 0, idle: 10000 },
+//   timezone: '+05:30'
 // });
+
+const sequelize = new Sequelize("passion_play", "root", "", {
+  host: "localhost",
+  port: "3306",
+  dialect: "mysql",
+  pool: { max: 5, min: 0, idle: 10000 },
+});
 
 sequelize
   .authenticate()
