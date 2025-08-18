@@ -46,7 +46,7 @@ router.post('/gethomeCrouselvideotypeList', async (req, res, next) => {
     })
   }
 });
-// USE 
+// USE  
 router.post('/fetchhomeCrouselvideotypeList', async (req, res, next) => {
   try {
     const category_id = req.body.category_id;
@@ -66,11 +66,104 @@ router.post('/fetchhomeCrouselvideotypeList', async (req, res, next) => {
               })
             }
             else {
-              res.status(200).send({
-                msg: 'list find success',
-                type:'movies',
-                result: result
-              })
+              // New Work 
+               const query1 = `SELECT * FROM admin_show_table WHERE status= ? AND show_type like '%${videotype}%'  LIMIT 10`
+                con.query(query1, [1], function (error, showrtableesult) {
+                    if (error) {
+                        res.json({
+                            message: 'Invalid Request',
+                            error: error,
+                            success: false
+                        })
+                    }
+                    else {
+                       if (showrtableesult.length > 0) {
+                        con.query(`SELECT * FROM admin_show_season_table WHERE status=${'1'};`, function (err, seasontableresult, fields) {
+                        if (err) {
+                            res.send({
+                                msg: 'Invalid Result',
+                                err:err
+                            })
+                        }
+                        else {
+                            if (seasontableresult.length > 0) {
+                                con.query(`SELECT * FROM admin_episode_table WHERE status=${'1'};`, function (err, episodetableresult, fields) {
+                                    if (err) {
+                                        res.send({
+                                            msg: 'Invalid Result',
+                                            err:err
+                                        })
+                                    }
+                                    else {
+                                        showrtableesult.forEach(el => {
+                                            const seasonid = []
+                                            seasontableresult.filter(ele => {
+                                                const episodeList = []
+                                                if (el.id == ele.show_id) {
+                                                    seasonid.push(ele.id)
+                                                    el.seasonid = seasonid
+                      
+                                                }
+                                            })
+                      
+                      
+                                        })
+                                        if (episodetableresult.length > 0) {
+                      
+                                            return res.status(200).send({
+                                              msg: 'list find success',
+                                              type: 'movies',
+                                              result: result,
+                                              webseries: showrtableesult
+                                              })
+                                        }
+                                        else {
+                      
+                                           return res.status(200).send({
+                                              msg: 'list find success',
+                                              type: 'movies',
+                                              result: result,
+                                              webseries: showrtableesult
+                                              })
+                                        }
+                                     }
+                                  })
+                                  }
+                                  else {
+                                      return res.status(200).send({
+                                              msg: 'list find success',
+                                              type: 'movies',
+                                              result: result,
+                                              webseries: showrtableesult
+                                              })
+                      
+                                  }
+                      
+                              }
+                      
+                          });
+                      
+                                          }
+                                          else {
+                                              return res.status(200).send({
+                                              msg: 'list find success',
+                                              type: 'movies',
+                                              result: result,
+                                              webseries: showrtableesult
+                                              })
+                                          }
+                     
+                   
+                       
+                    }
+                })
+             
+              // End New Work
+              // res.status(200).send({
+              //   msg: 'list find success',
+              //   type:'movies',
+              //   result: result
+              // })
             }
           });
 
@@ -209,11 +302,103 @@ router.post('/fetchhomeCrouselvideotype_view_allList', async (req, res, next) =>
               })
             }
             else {
-              res.status(200).send({
-                msg: 'list find success',
-                type:'movies',
-                result: result
-              })
+               // New Work 
+               const query1 = `SELECT * FROM admin_show_table WHERE status= ? AND show_type like '%${videotype}%'  LIMIT 10`
+                con.query(query1, [1], function (error, showrtableesult) {
+                    if (error) {
+                        res.json({
+                            message: 'Invalid Request',
+                            error: error,
+                            success: false
+                        })
+                    }
+                    else {
+                       if (showrtableesult.length > 0) {
+                        con.query(`SELECT * FROM admin_show_season_table WHERE status=${'1'};`, function (err, seasontableresult, fields) {
+                        if (err) {
+                            res.send({
+                                msg: 'Invalid Result',
+                                err:err
+                            })
+                        }
+                        else {
+                            if (seasontableresult.length > 0) {
+                                con.query(`SELECT * FROM admin_episode_table WHERE status=${'1'};`, function (err, episodetableresult, fields) {
+                                    if (err) {
+                                        res.send({
+                                            msg: 'Invalid Result',
+                                            err:err
+                                        })
+                                    }
+                                    else {
+                                        showrtableesult.forEach(el => {
+                                            const seasonid = []
+                                            seasontableresult.filter(ele => {
+                                                const episodeList = []
+                                                if (el.id == ele.show_id) {
+                                                    seasonid.push(ele.id)
+                                                    el.seasonid = seasonid
+                      
+                                                }
+                                            })
+                      
+                      
+                                        })
+                                        if (episodetableresult.length > 0) {
+                      
+                                            return res.status(200).send({
+                                              msg: 'list find success',
+                                              type: 'movies',
+                                              result: result,
+                                              webseries: showrtableesult
+                                              })
+                                        }
+                                        else {
+                      
+                                           return res.status(200).send({
+                                              msg: 'list find success',
+                                              type: 'movies',
+                                              result: result,
+                                              webseries: showrtableesult
+                                              })
+                                        }
+                                     }
+                                  })
+                                  }
+                                  else {
+                                      return res.status(200).send({
+                                              msg: 'list find success',
+                                              type: 'movies',
+                                              result: result,
+                                              webseries: showrtableesult
+                                              })
+                      
+                                  }
+                      
+                              }
+                      
+                          });
+                      
+                                          }
+                                          else {
+                                              return res.status(200).send({
+                                              msg: 'list find success',
+                                              type: 'movies',
+                                              result: result,
+                                              webseries: showrtableesult
+                                              })
+                                          }
+                     
+                   
+                       
+                    }
+                })
+             
+              // res.status(200).send({
+              //   msg: 'list find success',
+              //   type:'movies',
+              //   result: result
+              // })
             }
           });
 
